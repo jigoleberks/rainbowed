@@ -275,3 +275,31 @@ Stickmen come in the door, the windows, and out from behind the couch.
   Unkillable: survive until the 5:00 alarm goes off for fishing, and he sits up wide awake:
   "Morning! Slept GREAT." KO: "5:00 A.M."
 - Death lines: "You never got to sleep." (the Snore), "Bitten." (the Mosquito).
+
+### The Precast Plant
+The shop floor of a concrete precast plant. Forms, rebar cages, stacked pipe and manhole
+sections, a mixer, a forklift, dust in the light from the high windows. A sign on the wall:
+"0 DAYS SINCE LAST INCIDENT" (it's a seconds counter, and it resets every time anybody gets
+rainbowed, so it never gets past about four).
+- The overhead crane: runs back and forth on its rails with a manhole section hanging from
+  the chains, beeping. Shoot the hook and it drops: whatever's under it is yours ("CRUSHED
+  IT"). The piece stays where it landed as something to stand on, and the crane goes back
+  for another. You can also ride the piece while it's hanging.
+- Wet concrete: a freshly poured slab on the floor. Stickmen wade through it slowly, and if
+  they're still in it when it sets, they're statues. Shoot a statue and it shatters (points).
+  You get stuck in it too.
+- Hard hats: the stickmen here wear them. The first headshot just knocks the hat off.
+- The vibrating table: a platform that shakes everything on it up and down.
+- The Foreman: wanders the floor in hi-vis with a clipboard, yelling about safety ("WHERE'S
+  YOUR HARD HAT?", "That's not a rated lift!", "Who signed off on this?!"). The stickmen
+  leave him alone. He stops the crane when he's under it. Hit him by accident and he writes
+  you up.
+- Sub-boss (50), the Foreman: he's had enough. Throws traffic cones and his clipboard, blows
+  his whistle to call in a crew of stickmen, and slaps a lockout tag on your gun (it won't
+  fire for a moment). KO: "ON BREAK" ("That's it. I'm taking my fifteen.")
+- Finale (100), THE BIG POUR: the batch plant won't shut off and the whole floor starts
+  filling with concrete. Unkillable: the level rises, so climb (the stacked pieces, the
+  crane's load, the crane itself) while the stickmen wade after you. Survive until the
+  quitting-time horn. KO: "QUITTING TIME".
+- Death lines: "You're part of the product now." (the pour), "Written up." (the Foreman),
+  "Crushed it." (the crane).
