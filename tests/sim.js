@@ -933,6 +933,74 @@ test('Guns: locked guns fall back to the pistol; the rifle goes through a line; 
   ok(g.get('gun()') === 'shotgun', 'the cabin always hands you its shotgun');
 });
 
+test('The Precast Plant: shoot the chains and the load crushes what is under it, then stays as a ledge', () => {
+  const g = boot(); g.run("pickArena('precast-plant')"); g.godMode(); g.run('dropCrate = function () {}; spawn = function () {}; enemies = [];');
+  ok(g.get('arena.id') === 'precast-plant' && g.get("arena.bossLoop.join()") === 'giant,foreman,giant,pour', 'arena setup');
+  g.seconds(1, () => {});
+  ok(g.get('arena.st.crane.loaded') && g.get('PLATS.some(p => p.load)'), 'the crane should be carrying a piece');
+  g.run('arena.st.foreman.x = 60; arena.st.foreman.t = 99; arena.st.foreman.vx = 0; player.x = 700; player.y = 400;');
+  g.run('{ const C = arena.st.crane; enemies.push({x: C.x + 10, y: G, vx: 0, vy: 0, onGround: true, facing: 1, phase: 0, speed: 0, drop: 0, jumpCd: 9, hat: false}); bullets.push({x: C.x - 40, y: 90, vx: 1150, vy: 0, life: 0.8}); }');
+  g.seconds(1, () => { g.run('player.x = 700;'); });
+  ok(!g.get('arena.st.crane.loaded') && g.saw(/^CRUSHED IT$/) && g.get('kills') === 1, 'the piece should drop and crush him: kills ' + g.get('kills'));
+  ok(g.get('PLATS.some(p => p.piece)'), 'and stay as a ledge');
+  g.seconds(14, () => { g.run('player.x = 700; arena.st.foreman.x = 60;'); });
+  ok(g.get('arena.st.crane.loaded'), 'the crane should go back for another');
+});
+
+test('The Precast Plant: hard hats, the wet slab and statues', () => {
+  const g = boot(); g.run("pickArena('precast-plant')"); g.godMode(); g.run('dropCrate = function () {}; spawn = function () {}; enemies = [];');
+  g.seconds(1, () => {});
+  g.run('player.x = 60; player.y = 400; arena.st.foreman.x = 760; arena.st.foreman.t = 99; arena.st.foreman.vx = 0;');
+  // a headshot on a hard hat knocks it off; the next one counts
+  g.run('enemies.push({x: 250, y: G, vx: 0, vy: 0, onGround: true, facing: -1, phase: 0, speed: 0, drop: 0, jumpCd: 9, hat: true});');
+  g.run('bullets.push({x: 200, y: G - 68, vx: 1150, vy: 0, life: 0.8});'); g.step(6);
+  ok(g.get('kills') === 0 && g.get('enemies[0].hat') === false && g.saw(/^DING$/), 'the hat should come off');
+  g.run('bullets.push({x: 200, y: G - 68, vx: 1150, vy: 0, life: 0.8});'); g.step(6);
+  ok(g.get('kills') === 1, 'and the second headshot gets him');
+  // a stickman in the slab when it sets
+  g.run('enemies = [{x: 420, y: G, vx: 0, vy: 0, onGround: true, facing: -1, phase: 0, speed: 0, drop: 0, jumpCd: 9, hat: false}]; arena.st.slab.st = "wet"; arena.st.slab.t = 0.2;');
+  g.seconds(1, () => { g.run('player.x = 60;'); });
+  ok(g.get('enemies[0].statue') && g.get('arena.st.slab.st') === 'set', 'he should be a statue');
+  g.run('kill(enemies[0], 1, 0, false);'); g.step(1);
+  ok(g.saw(/^SHATTERED$/), 'shooting a statue shatters it');
+  g.run('enemies = [{x: 420, y: G, vx: 0, vy: 0, onGround: true, facing: -1, phase: 0, speed: 0, drop: 0, jumpCd: 9, hat: false, statue: true}]; arena.st.slab.t = 0.2;');
+  const k = g.get('kills'); g.seconds(1, () => { g.run('player.x = 60;'); });
+  ok(g.get('enemies.length') === 0 && g.get('kills') === k && g.saw(/^BURIED$/), 'the next pour buries the statues, no points');
+});
+
+test('The Precast Plant: the Foreman writes you up, then turns on you and ends up on break', () => {
+  const g = boot('#foreman'); g.start(); g.godMode(); g.run('dropCrate = function () {};');
+  ok(g.get('arena.id') === 'precast-plant' && g.get('kills') === 49, 'foreman link');
+  g.run('var called = 0; spawn = function () { called++; }; enemies = [];');
+  g.run('{ const F = arena.st.foreman; F.x = 500; F.vx = 0; F.t = 99; player.x = 300; player.y = G; bullets.push({x: 440, y: G - 50, vx: 1150, vy: 0, life: 0.8}); }');
+  g.step(6);
+  ok(g.get('arena.st.foreman.writeUps') === 1 && g.get('called') === 2, 'a write-up and two more stickmen: ' + g.get('called'));
+  g.run('kills = 50;');
+  g.seconds(25, () => {});
+  ok(g.get("boss && boss.kind === 'foreman'") && g.get("arena.st.foreman.mode") === 'gone', 'he should be the boss now');
+  g.type('sophy'); g.key('KeyJ');
+  g.seconds(40, () => {});
+  ok(g.saw(/^ON BREAK$/), 'the Foreman was never beaten');
+  ok(g.get("arena.st.foreman.mode") === 'break', 'and he should be on his break');
+});
+
+test('THE BIG POUR: the concrete rises, hurts if you stand in it, and drains at quitting time', () => {
+  const g = boot('#pour'); g.start(); g.run('dropCrate = function () {};');
+  ok(g.get('arena.id') === 'precast-plant', 'pour link');
+  g.run('spawn = function () {}; kills = 100; enemies = []; hp = 5;');
+  g.seconds(8, () => { g.run('player.x = 60; player.y = 210; player.vy = 0;'); });
+  ok(g.get("boss && boss.kind === 'pour'") && g.get('arena.st.rise') > 5, 'the level should be rising: ' + g.get('arena.st.rise'));
+  // stand in it
+  g.run('boss.timer = 12;');
+  g.seconds(4, () => { g.run('player.x = 400; if (player.y < 380) player.y = 400; invuln = Math.min(invuln, 0);'); });
+  ok(g.get('hp') < 5, 'standing in it should cost hearts: hp ' + g.get('hp'));
+  g.run('hp = 5;');
+  const high = g.get('arena.st.rise');
+  g.seconds(14, () => { g.run('player.x = 60; player.y = 210; player.vy = 0;'); });
+  ok(high > 100 && g.saw(/^QUITTING TIME$/) && !g.get('boss') && g.get('arena.st.rise') === 0, 'the horn should end it and it drains: high ' + high);
+  ok(g.get('hp') === 5, 'and up on the catwalk you are fine: hp ' + g.get('hp'));
+});
+
 let failed = 0;
 for (const [pass, name] of results) { console.log((pass ? 'PASS  ' : 'FAIL  ') + name); if (!pass) failed++; }
 console.log(`\n${results.length - failed}/${results.length} passed`);

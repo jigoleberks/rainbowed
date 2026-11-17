@@ -198,6 +198,26 @@ const sfx = (() => {
       noise(t, 0.45, 'lowpass', 500, 0.4);
       noise(t + 0.32, 0.04, 'bandpass', 3000, 0.2); noise(t + 0.44, 0.05, 'bandpass', 2400, 0.2);
     },
+    // the crane's travel alarm, quiet
+    beep() { if (!ready()) return; tone(ac.currentTime, 1250, 0.09, 0.025, 'square'); },
+    // something heavy landing
+    thud() {
+      if (!ready()) return;
+      const t = ac.currentTime;
+      noise(t, 0.35, 'lowpass', 220, 0.9); tone(t, 55, 0.3, 0.5, 'sine');
+    },
+    // the Foreman's whistle
+    whistle() {
+      if (!ready()) return;
+      const t = ac.currentTime;
+      for (let i = 0; i < 6; i++) tone(t + i * 0.05, i % 2 ? 2500 : 2250, 0.06, 0.07, 'sine');
+    },
+    // the quitting-time horn
+    horn() {
+      if (!ready()) return;
+      const t = ac.currentTime;
+      tone(t, 233, 1.6, 0.16, 'sawtooth'); tone(t, 311, 1.6, 0.12, 'sawtooth');
+    },
     // the 5:00 alarm
     alarm() {
       if (!ready()) return;

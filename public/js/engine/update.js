@@ -233,6 +233,8 @@ function updateBullets(dt) {
       if (arena.wrap) b.x = wrapX(b.x);
       for (const e of enemies) {
         if (!e.dead && b.x > e.x - 10 && b.x < e.x + 10 && b.y > e.y - 78 && b.y < e.y + 2) {
+          // an arena can soak up a shot (the Precast Plant: the first headshot knocks a hard hat off)
+          if (arena.shotBlock && arena.shotBlock(e, b)) { countHit(b); b.life = 0; break; }
           kill(e, b.vx, b.vy, b.y < e.y - 58); countHit(b);
           // a piercing shot (the hunting rifle) keeps going through the line
           if (b.pierce > 0) { b.pierce--; continue; }

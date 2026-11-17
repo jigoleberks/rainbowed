@@ -10,7 +10,7 @@
    cheater could still get through, and a bad entry can be removed in the Cloudflare
    dashboard (Storage & Databases > KV > the SCORES namespace > edit the top:<arena> key). */
 
-const ARENAS = ['page-one', 'grandmas-house', 'long-hallway', 'bear-cave', 'grandpas-farm', 'creepy-cabin', 'waiting-room', 'the-woods', 'fishing-cabin'];
+const ARENAS = ['page-one', 'grandmas-house', 'long-hallway', 'bear-cave', 'grandpas-farm', 'creepy-cabin', 'waiting-room', 'the-woods', 'fishing-cabin', 'precast-plant'];
 const SIZE = 10;
 const GUNS = ['pistol', 'shotgun', 'rifle'];   // which gun a score was set with
 // three-letter words that shouldn't go on the board

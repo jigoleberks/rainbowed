@@ -276,7 +276,7 @@ Stickmen come in the door, the windows, and out from behind the couch.
   "Morning! Slept GREAT." KO: "5:00 A.M."
 - Death lines: "You never got to sleep." (the Snore), "Bitten." (the Mosquito).
 
-### The Precast Plant
+### The Precast Plant: built (arena 10)
 The shop floor of a concrete precast plant. Forms, rebar cages, stacked pipe and manhole
 sections, a mixer, a forklift, dust in the light from the high windows. A sign on the wall:
 "0 DAYS SINCE LAST INCIDENT" (it's a seconds counter, and it resets every time anybody gets
