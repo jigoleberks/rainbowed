@@ -218,6 +218,18 @@ const sfx = (() => {
       const t = ac.currentTime;
       tone(t, 233, 1.6, 0.16, 'sawtooth'); tone(t, 311, 1.6, 0.12, 'sawtooth');
     },
+    // the Carolers: a few notes of a carol, further out of tune the fewer of them are left
+    carol(flat = 0) {
+      if (!ready()) return;
+      const t = ac.currentTime + 0.03, b = 0.17;
+      [784, 698, 659, 587, 523, 587, 659, 523].forEach((n, i) => tone(t + i * b, n * (1 + (Math.random() - 0.5) * 0.07 * flat), b * 0.9, 0.06, 'triangle'));
+    },
+    // midnight
+    bong() {
+      if (!ready()) return;
+      const t = ac.currentTime;
+      for (let i = 0; i < 3; i++) { tone(t + i * 0.8, 196, 1.4, 0.2, 'sine'); tone(t + i * 0.8, 392, 0.9, 0.07, 'sine'); }
+    },
     // the 5:00 alarm
     alarm() {
       if (!ready()) return;

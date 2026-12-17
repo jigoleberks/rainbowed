@@ -1001,6 +1001,68 @@ test('THE BIG POUR: the concrete rises, hurts if you stand in it, and drains at 
   ok(g.get('hp') === 5, 'and up on the catwalk you are fine: hp ' + g.get('hp'));
 });
 
+test('Home for the Holidays: the paint can, the tar, the toy cars and the tree are your traps', () => {
+  const g = boot(); g.run("pickArena('holiday-house')"); g.godMode(); g.run('dropCrate = function () {}; spawn = function () {}; enemies = [];');
+  ok(g.get('arena.id') === 'holiday-house' && g.get("arena.bossLoop.join()") === 'giant,carolers,giant,chimney', 'arena setup');
+  g.seconds(1, () => {});
+  const mk = (x, y, extra = '') => g.run(`enemies.push({x: ${x}, y: ${y}, vx: 0, vy: 0, onGround: true, facing: -1, phase: 0, speed: 0, drop: 0, jumpCd: 9, santa: false${extra}});`);
+  // two on the upper steps; shoot the can
+  g.run('player.x = 60; player.y = G;');
+  mk(596, 'arena.STEPS[3].y'); mk(560, 'arena.STEPS[2].y', ', tarred: true');
+  g.run('{ const p = arena.canPos(); bullets.push({x: p.x - 40, y: p.y, vx: 1150, vy: 0, life: 0.8}); }');
+  g.seconds(2.5, () => { g.run('player.x = 60;'); });
+  ok(g.get('kills') === 2 && g.saw(/^PAINTED$/), 'the can should get both: kills ' + g.get('kills'));
+  // tar
+  g.run('enemies = [];'); mk(520, 'arena.STEPS[1].y');
+  g.step(3);
+  ok(g.get('enemies[0].tarred && enemies[0].stuck > 0') && g.saw(/^STUCK$/), 'he should be stuck in the tar');
+  // toy cars
+  g.run('enemies = [];'); mk('arena.CARS.x', 'G', ', vx: -50'); mk(300, 'G');
+  g.seconds(1.2, () => { g.run('player.x = 60;'); });
+  ok(g.saw(/^WHEEE$/) && g.get('kills') >= 3, 'the cars should send him flying: kills ' + g.get('kills'));
+  // the tree comes down on whoever is beside it
+  g.run('enemies = []; arena.st.tree.st = "up";'); mk(420, 'G');
+  const k = g.get('kills');
+  g.run('arena.fellTree(1);'); g.seconds(1, () => { g.run('player.x = 60;'); });
+  ok(g.get('kills') === k + 1 && g.saw(/^TREED$/), 'the tree should land on him');
+});
+
+test('The Carolers: four of them, dropped one at a time, then a SILENT NIGHT', () => {
+  const g = boot('#carolers'); g.start(); g.godMode(); g.run('dropCrate = function () {};');
+  ok(g.get('arena.id') === 'holiday-house' && g.get('kills') === 49, 'carolers link');
+  g.run('spawn = function () {}; kills = 50; enemies = [];');
+  let notes = false;
+  g.seconds(10, () => { g.run('player.x = 700; player.y = G;'); if (g.get("props.some(p => p.sym)")) notes = true; });
+  ok(g.get("boss && boss.kind === 'carolers'") && notes, 'they should be in and singing');
+  const left = new Set();
+  for (let i = 0; i < 400 && g.get('boss && !boss.dead'); i++) {
+    g.run("{ const j = boss.singers.findIndex(s => s.alive); hitBoss(boss, carolerX(boss, j), boss.y - 30, 1, 0, 2); }");
+    if (g.get('boss')) left.add(g.get('boss.singers.filter(s => s.alive).length'));
+    g.step(2);
+  }
+  ok([4, 3, 2, 1].every(n => left.has(n)), 'they should drop one at a time: ' + [...left].join(','));
+  g.seconds(4, () => {});
+  ok(g.saw(/^SILENT NIGHT$/), 'the Carolers were never beaten');
+});
+
+test('The Man in the Chimney: coal and presents until midnight', () => {
+  const g = boot('#chimney'); g.start(); g.run('dropCrate = function () {};');
+  ok(g.get('arena.id') === 'holiday-house', 'chimney link');
+  g.run('var hits = 0; hurt = function () { hits++; invuln = 1; }; spawn = function () {}; kills = 100; enemies = []; hp = 3;');
+  let coal = false, present = false;
+  g.seconds(20, () => { if (g.get("props.some(p => p.rot !== undefined && p.col === undefined && p.vx !== undefined)")) coal = true; if (g.get("props.some(p => p.glove !== undefined)")) present = true; });
+  ok(g.get("boss && boss.kind === 'chimney'") && coal && present, 'coal and presents should come out: ' + coal + ' ' + present);
+  // a stickman who opens a present gets the glove, and it counts
+  g.run('props.forEach(p => { if (p.glove !== undefined) p.done = true; }); chimneyPresent(400, G - 30, 0, 0);');
+  g.step(20);
+  g.run('enemies.push({x: 400, y: G, vx: 0, vy: 0, onGround: true, facing: -1, phase: 0, speed: 0, drop: 0, jumpCd: 9, santa: false}); player.x = 700;');
+  const k = g.get('kills'); g.step(4);
+  ok(g.get('kills') === k + 1 && g.saw(/^POW$/), 'the glove should get him');
+  g.run('boss.timer = 1;');
+  g.seconds(6, () => {});
+  ok(g.saw(/^MERRY CHRISTMAS$/) && !g.get('boss') && !g.get('arena.st.fireOut'), 'midnight should end it');
+});
+
 let failed = 0;
 for (const [pass, name] of results) { console.log((pass ? 'PASS  ' : 'FAIL  ') + name); if (!pass) failed++; }
 console.log(`\n${results.length - failed}/${results.length} passed`);

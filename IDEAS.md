@@ -304,7 +304,7 @@ rainbowed, so it never gets past about four).
 - Death lines: "You're part of the product now." (the pour), "Written up." (the Foreman),
   "Crushed it." (the crane).
 
-### Home for the Holidays (the Christmas level)
+### Home for the Holidays (the Christmas level): built (arena 11)
 Christmas Eve in a big decorated house: a tree with lights, stockings on the mantel, a
 staircase with garland up to a landing, a front door with a wreath, snow at the windows.
 Somebody rigged the whole place with slapstick booby traps before the stickmen broke in.
@@ -331,4 +331,5 @@ is luring them through (and not walking into them yourself).
   clock strikes midnight, he pops free back UP the chimney, and a present drops for you.
   KO: "MERRY CHRISTMAS". (Kills on him count as naughty.)
 - Death lines: "You walked into your own trap.", "Caroled.", "Coal for you."
-- Extras: stickmen in Santa hats; it snows on the arena card through December.
+- Not built yet: shooting the tree for ornaments, the hot door knob, the icy steps, and snow
+  on the arena card through December.
