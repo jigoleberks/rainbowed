@@ -303,3 +303,32 @@ rainbowed, so it never gets past about four).
   quitting-time horn. KO: "QUITTING TIME".
 - Death lines: "You're part of the product now." (the pour), "Written up." (the Foreman),
   "Crushed it." (the crane).
+
+### Home for the Holidays (the Christmas level)
+Christmas Eve in a big decorated house: a tree with lights, stockings on the mantel, a
+staircase with garland up to a landing, a front door with a wreath, snow at the windows.
+Somebody rigged the whole place with slapstick booby traps before the stickmen broke in.
+Unlike the Woods, these traps are YOURS: a stickman a trap gets counts for you, so the game
+is luring them through (and not walking into them yourself).
+- The swinging paint can: on a rope from the top of the stairs. Shoot the rope (or step on
+  the top stair) and it swings down the staircase and bowls over everyone on it ("PAINTED").
+  It leaves them a colour, and swings back up to reset.
+- Tar on the stairs: a few black steps. Stickmen stick, lose their shoes and carry on slow
+  ("STUCK"); you stick too.
+- More traps, a few armed at a time: toy cars at the foot of the stairs (they slide the
+  length of the floor), glass ornaments under the window (they hop about going "OW OW OW"),
+  the red-hot front door knob, an iron down the laundry chute, a feather fan after the tar
+  (tarred and feathered: they just stand there looking at themselves), icy front steps.
+- The tree: shoot it for points and it sheds ornaments onto the floor (more to step on).
+  Kick a stickman into it and it falls over on the lot of them, lights and all ("TIMBER").
+- Night arena: warm light from the tree and the fireplace, fairy lights that blink.
+- Sub-boss (50), the Carolers: four stickmen in scarves who come in the front door singing
+  and will not stop. They move as a line and the notes they sing float at you. Each one you
+  drop, the song gets more out of tune. KO: "SILENT NIGHT".
+- Finale (100), the Man in the Chimney: something big is stuck halfway down the chimney
+  (boots and a red suit, kicking). Soot, coal and badly wrapped presents come out of the
+  fireplace (some presents are good: a heart, a second gun). Unkillable: survive until the
+  clock strikes midnight, he pops free back UP the chimney, and a present drops for you.
+  KO: "MERRY CHRISTMAS". (Kills on him count as naughty.)
+- Death lines: "You walked into your own trap.", "Caroled.", "Coal for you."
+- Extras: stickmen in Santa hats; it snows on the arena card through December.
